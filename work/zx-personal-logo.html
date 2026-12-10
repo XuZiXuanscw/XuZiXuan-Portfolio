@@ -17,7 +17,7 @@
 <script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
 <script src="../assets/js/site.js" defer></script>
 </head>
-<body data-room="gold" data-page="work">
+<body data-room="candy" data-page="work">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-ast" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15" stroke-linecap="round"><line x1="50" y1="9" x2="50" y2="91"/><line x1="14.5" y1="29.5" x2="85.5" y2="70.5"/><line x1="14.5" y1="70.5" x2="85.5" y2="29.5"/></g></symbol>
 <symbol id="i-burst" viewBox="0 0 100 100"><polygon fill="currentColor" points="50.00,0.00 57.41,12.73 69.13,3.81 71.11,18.40 85.36,14.64 81.60,28.89 96.19,30.87 87.27,42.59 100.00,50.00 87.27,57.41 96.19,69.13 81.60,71.11 85.36,85.36 71.11,81.60 69.13,96.19 57.41,87.27 50.00,100.00 42.59,87.27 30.87,96.19 28.89,81.60 14.64,85.36 18.40,71.11 3.81,69.13 12.73,57.41 0.00,50.00 12.73,42.59 3.81,30.87 18.40,28.89 14.64,14.64 28.89,18.40 30.87,3.81 42.59,12.73"/></symbol>
@@ -31,10 +31,10 @@
 <header class="site-header">
   <a class="logo" href="../index.html" aria-label="Zixuan — home"><svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg><span>zixuan</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="../index.html">Home<span class="n">01</span></a>
-    <a href="../work.html" aria-current="page">Work<span class="n">02</span></a>
-    <a href="../about.html">About<span class="n">03</span></a>
-    <a href="../contact.html">Contact<span class="n">04</span></a>
+    <a href="../index.html">Home</a>
+    <a href="../work.html" aria-current="page">Work</a>
+    <a href="../about.html">About</a>
+    <a href="../contact.html">Contact</a>
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
@@ -51,33 +51,26 @@
 <main id="main">
 
 <section class="p-hero" aria-labelledby="ptitle">
-  <span class="shape spin" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-burst"/></svg></span>
-  <div class="wrap">
-    <span class="p-num" aria-hidden="true">06</span>
-    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../work.html">Work</a><span aria-hidden="true">/</span><a href="../work.html#graphic">Graphic Design & Branding</a></nav>
-    <h1 class="display p-title" id="ptitle" data-split>ZX Personal Logo</h1>
-    <p class="lede" style="margin-top:28px" data-reveal>My own logo: my initials, drawn bold, messy and fast.</p>
-    <dl class="p-meta" data-reveal><div><dt class="mono">Discipline</dt><dd>Branding</dd></div><div><dt class="mono">Year</dt><dd>2025</dd></div><div><dt class="mono">Room</dt><dd><a href="../work.html#graphic">Graphic Design & Branding</a></dd></div></dl>
-  </div>
-</section>
-<section class="p-visual wrap" aria-label="Project visual">
-  <div class="big" data-reveal><div class="poster"><span class="pin" aria-hidden="true"></span><img src="../assets/img/zx-logo.webp" alt="The ZX logo: bold pink hand-drawn initials with a black outline, an orbit swoosh and a star" loading="lazy" decoding="async" ></div></div>
-</section>
-<div class="p-body wrap">
-    <div><span class="mono kicker">About the project</span></div>
-    <div>
-      <p class="big-text" data-reveal>My own logo: my initials, drawn bold, messy and fast.</p>
-      
+  <div class="wrap p-hero-grid">
+    <div class="p-hero-txt">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../work.html">Work</a><span aria-hidden="true">/</span><a href="../work.html#graphic">Graphic Design & Branding</a></nav>
+      <h1 class="display p-title" id="ptitle" data-split>ZX Personal Logo</h1>
+      <p class="lede" data-reveal>My own logo: my initials, drawn bold, messy and fast.</p>
+      <dl class="p-meta" data-reveal><div><dt class="mono">Discipline</dt><dd>Branding</dd></div><div><dt class="mono">Year</dt><dd>2025</dd></div><div><dt class="mono">Room</dt><dd><a href="../work.html#graphic">Graphic Design & Branding</a></dd></div></dl>
       
     </div>
+    <div class="p-hero-vis p-graphic" data-reveal="pop">
+      <span class="shape pv-shape spin" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-burst"/></svg></span>
+      <div class="poster"><span class="pin" aria-hidden="true"></span><img src="../assets/img/zx-logo.webp" alt="The ZX logo: bold pink hand-drawn initials with a black outline, an orbit swoosh and a star" loading="lazy" decoding="async" ></div>
+    </div>
   </div>
-<section class="wrap" aria-labelledby="closer">
-  <h2 class="display h-m" id="closer" style="margin:0 0 40px" data-split>A closer look.</h2>
-  <div class="crops"><figure class="crop" style="--o:48% 50%;--z:1.73;--d:0ms" data-reveal><img src="../assets/img/zx-logo.webp" alt="" loading="lazy" decoding="async" ><figcaption class="mono">Detail 01 · ×1.73</figcaption></figure><figure class="crop" style="--o:74% 28%;--z:2.3;--d:100ms" data-reveal><img src="../assets/img/zx-logo.webp" alt="" loading="lazy" decoding="async" ><figcaption class="mono">Detail 02 · ×2.3</figcaption></figure><figure class="crop" style="--o:30% 66%;--z:2.02;--d:200ms" data-reveal><img src="../assets/img/zx-logo.webp" alt="" loading="lazy" decoding="async" ><figcaption class="mono">Detail 03 · ×2.02</figcaption></figure><p class="note hand">zoomed in, because the details are the fun part ✿</p></div>
 </section>
+<div class="marquee p-tick" aria-hidden="true"><div class="track"><span class="item">ZX Personal Logo<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2025<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Graphic Design & Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">ZX Personal Logo<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2025<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Graphic Design & Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">ZX Personal Logo<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2025<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Graphic Design & Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">ZX Personal Logo<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2025<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Graphic Design & Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span></div></div>
+
+
 <div class="wrap">
   <a class="next-proj" href="../work/crab-roe-soup-dumpling.html" data-cursor="Next">
-    <span class="mono">Next project — 07</span><br>
+    <span class="mono">Next project</span><br>
     <span class="t">Crab Roe Soup Dumpling Infographic →</span>
     <span class="thumb"><img src="../assets/img/crab-roe-dumpling.webp" alt="" loading="lazy" decoding="async" ></span>
   </a>
@@ -102,7 +95,6 @@
     <div class="f-meta">
       <span>© 2026 Xu Zi Xuan</span>
       <span>Singapore · <span data-sgtime>--:--</span> SGT</span>
-      <span>Psst: try clicking every letter ↓</span>
       <button type="button" data-top>Back to top ↑</button>
     </div>
   </div>

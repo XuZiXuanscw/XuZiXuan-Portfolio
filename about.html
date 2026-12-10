@@ -31,10 +31,10 @@
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Zixuan — home"><svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg><span>zixuan</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="index.html">Home<span class="n">01</span></a>
-    <a href="work.html">Work<span class="n">02</span></a>
-    <a href="about.html" aria-current="page">About<span class="n">03</span></a>
-    <a href="contact.html">Contact<span class="n">04</span></a>
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="contact.html">Contact</a>
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
@@ -50,34 +50,42 @@
 </div>
 <main id="main">
 
-<section class="page-head" aria-labelledby="about-title">
-  <div class="wrap about-hero">
-    <div>
-      <h1 class="display h-xl it" id="about-title"><span data-split>About</span> <span class="me" data-split="200">Me</span></h1>
-      <div class="intro-txt" data-reveal>
-        <p>HII!! I’m Xu Zi Xuan, a Media, Arts &amp; Design student at Singapore Polytechnic, specialising in Experience &amp; Product Design!</p>
-        <p>I’m drawn to unconventional ideas, unexpected perspectives and exploring possibilities beyond the obvious~</p>
+<section class="about-top" aria-labelledby="about-title">
+  <div class="wrap about-hero2">
+    <div class="ah-left">
+      <span class="shape ah-spark bob" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></span>
+      <h1 class="display it ah-about" id="about-title" aria-label="About me"><span data-split>About</span></h1>
+      <div class="ah-row">
+        <div class="ah-intro" data-reveal>
+          <p>HII!! I’m Xu Zi Xuan, a Media, Arts &amp; Design student at Singapore Polytechnic, specialising in Experience &amp; Product Design!</p>
+          <p>I’m drawn to unconventional ideas, unexpected perspectives and exploring possibilities beyond the obvious~</p>
+        </div>
+        <span class="display it ah-me" aria-hidden="true" data-split="200">Me</span>
       </div>
     </div>
-    <div class="pwrap">
-      <span class="shape scallop spin" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-scallop"/></svg></span>
-      <span class="shape spark bob" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-spark"/></svg></span>
-      <figure class="polaroid" data-reveal="pop"><span class="tape tc"></span><img src="assets/img/portrait.webp" alt="Portrait of Xu Zi Xuan"><figcaption>Zixuan, probably thinking about design</figcaption></figure>
+    <div class="ah-right">
+      <span class="ah-badge spin" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="#fff"><circle cx="50" cy="50" r="33"/><circle cx="83.00" cy="50.00" r="16"/><circle cx="76.70" cy="69.40" r="16"/><circle cx="60.20" cy="81.38" r="16"/><circle cx="39.80" cy="81.38" r="16"/><circle cx="23.30" cy="69.40" r="16"/><circle cx="17.00" cy="50.00" r="16"/><circle cx="23.30" cy="30.60" r="16"/><circle cx="39.80" cy="18.62" r="16"/><circle cx="60.20" cy="18.62" r="16"/><circle cx="76.70" cy="30.60" r="16"/></g><g fill="var(--blush)"><circle cx="80.00" cy="50.00" r="3"/><circle cx="77.03" cy="63.02" r="3"/><circle cx="68.70" cy="73.45" r="3"/><circle cx="56.68" cy="79.25" r="3"/><circle cx="43.32" cy="79.25" r="3"/><circle cx="31.30" cy="73.45" r="3"/><circle cx="22.97" cy="63.02" r="3"/><circle cx="20.00" cy="50.00" r="3"/><circle cx="22.97" cy="36.98" r="3"/><circle cx="31.30" cy="26.55" r="3"/><circle cx="43.32" cy="20.75" r="3"/><circle cx="56.68" cy="20.75" r="3"/><circle cx="68.70" cy="26.55" r="3"/><circle cx="77.03" cy="36.98" r="3"/></g></svg></span>
+      <figure class="polaroid" data-reveal="pop"><span class="tape tc"></span><img src="assets/img/portrait.webp" alt="Portrait of Xu Zi Xuan" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:clamp(40px,6vw,90px)" aria-labelledby="statement">
-  <div class="wrap statement">
-    <div>
-      <span class="mono kicker">About me</span>
-      <h2 class="display h-m" id="statement" data-split>Curious by nature, <em class="it">unconventional</em> by instinct, intentional by design</h2>
-      <p class="lede" style="margin-top:28px" data-reveal>I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
+<section class="tabs-sec" aria-label="About me and education">
+  <div class="tabbar"><div class="wrap" role="tablist" aria-label="About">
+    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
+    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About me</button>
+  </div></div>
+  <div class="wrap tabpanels">
+    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement">
+      <h2 class="display h-m">Curious by nature, unconventional by instinct, intentional by design</h2>
+      <p class="lede">I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
     </div>
-    <div class="edu" data-reveal>
-      <span class="mono kicker">Education — where I’ve studied</span>
-      <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
-      <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="statement" hidden>
+      <h2 class="display h-m">Where I’ve studied.</h2>
+      <div class="edu">
+        <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
+        <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -97,7 +105,7 @@
 <section class="sec" aria-labelledby="keep">
   <div class="wrap">
     <h2 class="display h-l" id="keep" data-split>Things I keep <em class="it pink">coming back to.</em></h2>
-    <span class="pills-note hand pink" style="font-size:1.6rem;margin-top:16px">(go on, drag them around)</span>
+    <span class="pills-note hand pink" style="font-size:1.6rem;margin-top:16px">drag me!</span>
     <div class="pills"><span class="pill" style="--r:-2.7deg" data-cursor="Drag">Experience design</span><span class="pill" style="--r:-0.9deg" data-cursor="Drag">Product design</span><span class="pill" style="--r:0.9deg" data-cursor="Drag">UI/UX &amp; digital experiences</span><span class="pill" style="--r:2.7deg" data-cursor="Drag">Visual communication</span><span class="pill" style="--r:-1.8deg" data-cursor="Drag">Graphic design</span><span class="pill" style="--r:0deg" data-cursor="Drag">Branding &amp; creative direction</span><span class="pill" style="--r:1.8deg" data-cursor="Drag">3D modelling &amp; product visualisation</span><span class="pill" style="--r:-2.7deg" data-cursor="Drag">Concept development</span><span class="pill" style="--r:-0.9deg" data-cursor="Drag">Experimentation</span><span class="pill" style="--r:0.9deg" data-cursor="Drag">Human-centred problem-solving</span><span class="pill" style="--r:2.7deg" data-cursor="Drag">Traditional art</span></div>
   </div>
 </section>
@@ -147,15 +155,6 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="facts">
-  <div class="wrap">
-    <h2 class="display h-m" id="facts" style="margin-bottom:50px" data-split>Off the clock.</h2>
-    <div class="facts-strip">
-      <div class="sticky pinkpaper" style="--r:-4deg" data-reveal="pop">I do breaking.<br><span style="font-size:.8em">(the dance, not breaking things)</span></div><div class="sticky goldpaper" style="--r:3deg" data-reveal="pop">I DJ — and sometimes teach the juniors how to.</div><div class="sticky " style="--r:-2deg" data-reveal="pop">A leg injury moved me from track &amp; field to dragon boat.</div>
-      <span class="smiley " style="position:relative;--s:110px;align-self:center" role="img" aria-label="smiley sticker"><span class="eyes"><i class="eye"></i><i class="eye"></i></span><span class="mouth"></span></span>
-    </div>
-  </div>
-</section>
 
 </main>
 <footer class="site-footer">
@@ -175,7 +174,6 @@
     <div class="f-meta">
       <span>© 2026 Xu Zi Xuan</span>
       <span>Singapore · <span data-sgtime>--:--</span> SGT</span>
-      <span>Psst: try clicking every letter ↓</span>
       <button type="button" data-top>Back to top ↑</button>
     </div>
   </div>

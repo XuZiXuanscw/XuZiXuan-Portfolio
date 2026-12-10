@@ -273,6 +273,44 @@
   }
   $$('[data-top]').forEach(b => b.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })));
 
+
+  /* ---------- tabs (About: Education / About me) ---------- */
+  $$('[role="tablist"]').forEach(list => {
+    const tabs = $$('[role="tab"]', list);
+    const select = t => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', String(on));
+        x.tabIndex = on ? 0 : -1;
+        const panel = d.getElementById(x.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', e => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!k) return;
+        e.preventDefault();
+        const n = tabs[(i + k + tabs.length) % tabs.length];
+        select(n); n.focus();
+      });
+    });
+  });
+
+  /* ---------- Work hero: cards drift with the pointer ---------- */
+  const scards = $$('.scard[data-depth]');
+  if (scards.length && fine && !reduce) {
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    addEventListener('mousemove', e => { tx = e.clientX - innerWidth / 2; ty = e.clientY - innerHeight / 2; }, { passive: true });
+    const drift = () => {
+      cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+      if (scrollY < innerHeight * 1.2) scards.forEach(c => { const k = parseFloat(c.dataset.depth); c.style.translate = `${(-cx * k).toFixed(1)}px ${(-cy * k).toFixed(1)}px`; });
+      requestAnimationFrame(drift);
+    };
+    drift();
+  }
+
   /* ---------- confetti (easter eggs) ---------- */
   const shapes = ['#i-ast', '#i-spark', '#i-burst', '#i-scallop'];
   const colors = ['#e8559a', '#000252', '#b88800', '#3d0410', '#deb887', '#f6c6d9'];

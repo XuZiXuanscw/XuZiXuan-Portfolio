@@ -14,10 +14,10 @@ const SITE = {
 };
 
 const CATS = {
-  uiux:    { n: '01', name: 'UI/UX & Experience',        room: 'navy',   note: 'two of these are live — go play ↘' },
-  product: { n: '02', name: 'Product & 3D',              room: 'maroon', note: 'objects, staged & measured' },
-  graphic: { n: '03', name: 'Graphic Design & Branding', room: 'gold',   note: 'pinned up, slightly crooked' },
-  photo:   { n: '04', name: 'Photography',               room: 'ink',    note: 'one bottle, many moods' },
+  uiux:    { n: '01', name: 'UI/UX & Experience',        room: 'navy',   note: 'two of these are live — go play ↘', icon: 'spark' },
+  product: { n: '02', name: 'Product & 3D',              room: 'maroon', note: 'objects, staged & measured', icon: 'ast' },
+  graphic: { n: '03', name: 'Graphic Design & Branding', room: 'candy',   note: 'pinned up, slightly crooked', icon: 'burst' },
+  photo:   { n: '04', name: 'Photography',               room: 'ink',    note: 'one bottle, many moods', icon: 'scallop' },
 };
 
 const P = [
@@ -70,6 +70,8 @@ const P = [
 ];
 P.forEach((p, i) => { p.i = i; p.no = String(i + 1).padStart(2, '0'); });
 const byCat = c => P.filter(p => p.cat === c);
+// scattered cards on the Work hero: [left %, top %, width (vw), rotation, parallax depth]
+const SCATTER = [[3, 13, 11, -8, .03], [19, 4, 9, 6, .05], [35, 3, 8, -4, .02], [63, 4, 9, 5, .04], [81, 12, 12, -6, .06], [1, 47, 10, 6, .05], [87, 45, 11, -5, .04], [6, 77, 12, -5, .03], [41, 82, 9, 4, .06], [74, 77, 12, 7, .04]];
 
 const FACTS = [
   'I do breaking.<br><span style="font-size:.8em">(the dance, not breaking things)</span>',
@@ -139,7 +141,7 @@ ${SPRITE}
 <header class="site-header">
   <a class="logo" href="${base}index.html" aria-label="Zixuan — home">${ico('ast', 'ast')}<span>zixuan</span></a>
   <nav class="nav" aria-label="Main">
-    ${navItems.map(([h, l, k], i) => `<a href="${base}${h}"${cur(k)}>${l}<span class="n">0${i + 1}</span></a>`).join('\n    ')}
+    ${navItems.map(([h, l, k], i) => `<a href="${base}${h}"${cur(k)}>${l}</a>`).join('\n    ')}
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
@@ -182,7 +184,6 @@ function footer(base, page) {
     <div class="f-meta">
       <span>© ${new Date().getFullYear()} Xu Zi Xuan</span>
       <span>Singapore · <span data-sgtime>--:--</span> SGT</span>
-      <span>Psst: try clicking every letter ↓</span>
       <button type="button" data-top>Back to top ↑</button>
     </div>
   </div>
@@ -227,7 +228,6 @@ function home() {
     <img src="assets/img/portrait.webp" alt="Portrait of Xu Zi Xuan" fetchpriority="high">
     <figcaption>hi, it’s me ✿</figcaption>
   </figure>
-  <span class="note n1 hand" aria-hidden="true">${ico('arrow-curve')}multidisciplinary<br>&amp; easily curious</span>
   <div class="stickies">
     <div class="sticky s-fact" data-drag role="button" tabindex="0" aria-label="Fun fact — press to see another" data-facts='${JSON.stringify(FACTS).replace(/'/g, '&#39;')}'>
       <span class="fact">psst — tap me<br>for a fun fact ↻</span><small>TAP</small>
@@ -238,7 +238,6 @@ function home() {
   </div>
   <div class="meta">
     <span class="mono">Media, Arts &amp; Design · Singapore Polytechnic</span>
-    <span class="mono scroll-cue"><i aria-hidden="true"></i>Scroll</span>
   </div>
 </section>
 
@@ -248,7 +247,7 @@ ${marqueeX()}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="mono kicker">(01) — Selected work</span>
+        <span class="mono kicker">Selected work</span>
         <h2 class="display h-l" id="lately" data-split>Things I’ve made <em class="it">(lately).</em></h2>
       </div>
       <a class="btn ghost" href="work.html" data-magnetic>All projects ${arr}</a>
@@ -256,7 +255,6 @@ ${marqueeX()}
     <div class="collage">
       ${feat.map((p, k) => `<a class="tile" href="${projUrl(p, base)}" data-reveal style="--d:${k * 80}ms" data-cursor="View">
         <div class="frame" style="aspect-ratio:${ratios[k]}">
-          <span class="chip num">${p.no} / ${String(P.length).padStart(2, '0')}</span>
           ${img(p.img, p.alt, base)}
           <span class="peek">${p.live ? 'Try it live' : 'Take a look'} ${arr}</span>
         </div>
@@ -274,13 +272,12 @@ ${marqueeX()}
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <span class="mono kicker">(02) — Disciplines</span>
+        <span class="mono kicker">Disciplines</span>
         <h2 class="display h-l" id="curious" data-split>Six ways of being <em class="it">curious.</em></h2>
       </div>
-      <p class="hand" style="font-size:1.7rem;max-width:12em;margin:0">hover a row — something pops up ✿</p>
     </div>
     <ul class="curious-list">
-      ${curious.map(([l, n, s]) => { const p = P.find(x => x.slug === s); return `<li><a href="${projUrl(p, base)}" data-preview="assets/img/${p.img}" aria-label="${n} — see ${esc(p.title)}"><span class="lt">${l}</span><span class="nm">${n}</span><span class="go">See ${esc(p.title)} →</span></a></li>`; }).join('\n      ')}
+      ${curious.map(([l, n, s]) => { const p = P.find(x => x.slug === s); return `<li><a href="${projUrl(p, base)}" data-preview="assets/img/${p.img}" aria-label="${n} — see ${esc(p.title)}"><span class="nm">${n}</span><span class="go">See ${esc(p.title)} →</span></a></li>`; }).join('\n      ')}
     </ul>
   </div>
 </section>
@@ -295,7 +292,7 @@ ${marqueeX()}
       ${shape('ast', 'spin')}
     </div>
     <div>
-      <span class="mono kicker">(03) — Hello</span>
+      <span class="mono kicker">Hello</span>
       <h2 class="display h-m" id="hello" data-split>Hi, I’m Zixuan — still learning, <em class="it pink">always making.</em></h2>
       <p class="lede" data-reveal>I’m a Media, Arts &amp; Design student at Singapore Polytechnic, specialising in Experience &amp; Product Design. I’m energetic, spontaneous and a little obsessed with details — and I’m looking for an internship where I can learn fast and bring ideas from day one.</p>
       <div class="btns" data-reveal style="--d:120ms">
@@ -320,7 +317,7 @@ function ctaBlock(base) {
     <span class="core" aria-hidden="true">↘</span>
   </a>
   <div class="wrap">
-    <span class="mono kicker">(04) — Contact</span>
+    <span class="mono kicker">Contact</span>
     <h2 class="display h-l" id="cta" data-split>Have something interesting in mind? <em class="it">Let’s make it real.</em></h2>
     <a class="mail" href="mailto:${SITE.email}" data-cursor="Email"><span>${SITE.email}</span></a>
     <button class="btn pinkbtn copy-btn" type="button" data-copy="${SITE.email}">Copy</button>
@@ -337,12 +334,12 @@ function frameFor(p, base, opts = {}) {
     return browser;
   }
   if (p.cat === 'product') {
-    return `<div class="specimen"><span class="mono fig">Fig. ${p.no}</span><div class="img">${img(p.img, p.alt, base)}</div><span class="dim h">${esc(p.disc)} · ${p.year}</span><span class="dim v">Specimen ${p.no}</span></div>`;
+    return `<div class="specimen"><div class="img">${img(p.img, p.alt, base)}</div><span class="dim h">${esc(p.disc)} · ${p.year}</span></div>`;
   }
   if (p.cat === 'graphic') {
     return `<div class="poster"><span class="pin" aria-hidden="true"></span>${img(p.img, p.alt, base)}</div>`;
   }
-  return `<div class="film"><span class="fno a">▸ ${p.no}A</span><span class="fno b">KODAK ${p.year}</span><div class="img">${img(p.img, p.alt, base)}</div></div>`;
+  return `<div class="film"><div class="img">${img(p.img, p.alt, base)}</div></div>`;
 }
 
 function exhibitCaption(p, base) {
@@ -361,9 +358,8 @@ function work() {
   ${key === 'product' ? '<div class="blueprint" aria-hidden="true"></div>' : ''}
   <div class="wrap">
     <header class="room-head">
-      <span class="bignum" aria-hidden="true">${c.n}</span>
+      <span class="room-ico spin" aria-hidden="true">${ico(c.icon)}</span>
       <div>
-        <span class="mono">Room ${c.n}</span>
         <h2 class="display h-l" id="h-${key}" data-split>${c.name}</h2>
         <span class="note hand">${c.note}</span>
       </div>
@@ -409,28 +405,23 @@ function work() {
       </a>
     </div>`;
 
-  const indexRows = P.map(p => `<tr data-preview="assets/img/${p.img}"><td><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${p.no}</a></td><td><a href="${projUrl(p, base)}" class="ti">${p.title}</a></td><td class="hide-s"><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${p.disc}</a></td><td class="hide-s"><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${CATS[p.cat].name}</a></td><td><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${p.year}</a></td></tr>`).join('\n          ');
+  const indexRows = P.map(p => `<tr data-preview="assets/img/${p.img}"><td><a href="${projUrl(p, base)}" class="ti">${p.title}</a></td><td class="hide-s"><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${p.disc}</a></td><td class="hide-s"><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${CATS[p.cat].name}</a></td><td><a href="${projUrl(p, base)}" tabindex="-1" aria-hidden="true" class="mono">${p.year}</a></td></tr>`).join('\n          ');
 
   const body = `
-<section class="page-head work-hero" aria-labelledby="work-title">
-  ${shape('burst', 'burst spin')}
-  ${smiley('', 'data-speed=".06"')}
-  ${shape('ast', 'ast spin-rev')}
-  <div class="wrap">
-    <span class="mono kicker">An exhibition in four rooms</span>
-    <h1 class="display h-xxl" id="work-title" aria-label="Work">${[...'WORK'].map(c => `<span class="letter" aria-hidden="true">${c}</span>`).join('')}</h1>
-    <div class="grid">
-      <p class="lede" data-reveal>Selected projects across product, interface, experience and brand. Click any one to take a closer look — and look out for the two you can actually play with.</p>
-      <nav class="guide" aria-label="Exhibition guide" data-reveal style="--d:120ms">
-        <span class="mono">Exhibition guide</span>
-        <ol>${Object.entries(CATS).map(([k, c]) => `<li><a href="#${k}"><span class="mono">${c.n}</span><span class="serif">${c.name}</span><span class="dot" style="background:var(--${c.room === 'ink' ? 'ink' : c.room})"></span></a></li>`).join('')}</ol>
-      </nav>
-    </div>
+<section class="work-hero" aria-labelledby="work-title">
+  <div class="scatter">
+    ${P.map((p, k) => { const [x, y, w, r, dp] = SCATTER[k]; return `<a class="scard" href="${projUrl(p, base)}" style="--x:${x}%;--y:${y}%;--w:${w};--r:${r}deg;--i:${k}" data-depth="${dp}" data-cursor="View" aria-label="${esc(p.title)}"><span class="scard-in">${img(p.img, '', base)}</span><span class="scard-t" aria-hidden="true">${p.title}</span></a>`; }).join('\n    ')}
+  </div>
+  <div class="work-hero-c">
+    <span class="hand pink wh-note" data-reveal>an exhibition in four rooms ✿</span>
+    <h1 class="display work-word" id="work-title" aria-label="Work">${[...'WORK'].map((c, i) => `<span class="letter" style="--i:${i}" aria-hidden="true">${c}</span>`).join('')}</h1>
+    <p class="lede" data-reveal>Selected projects across product, interface, experience and brand. Click any one to take a closer look — two of them you can actually play with.</p>
+    <nav class="room-pills" aria-label="Rooms" data-reveal style="--d:120ms">${Object.entries(CATS).map(([k, c]) => `<a class="rp rp-${c.room}" href="#${k}">${ico(c.icon)}${c.name}</a>`).join('')}</nav>
   </div>
 </section>
 
 <nav class="room-nav" aria-label="Rooms and view">
-  ${Object.entries(CATS).map(([k, c]) => `<a href="#${k}"><span class="mono">${c.n}</span><span class="lbl">${c.name.split(' ')[0].replace('&', '')}</span></a>`).join('')}
+  ${Object.entries(CATS).map(([k, c]) => `<a href="#${k}">${c.name.split(' ')[0].replace('Photography', 'Photo')}</a>`).join('')}
   <span class="sep" aria-hidden="true"></span>
   <button type="button" data-view="exhibition" aria-pressed="true">Exhibit</button>
   <button type="button" data-view="index" aria-pressed="false">Index</button>
@@ -447,7 +438,7 @@ function work() {
     <div class="wrap">
       <h2 class="display h-m" id="idx-title" style="margin-bottom:40px">The full index <span class="hand pink" style="font-size:.6em">(no frills)</span></h2>
       <table class="idx">
-        <thead><tr><th scope="col">No.</th><th scope="col">Project</th><th scope="col" class="hide-s">Discipline</th><th scope="col" class="hide-s">Room</th><th scope="col">Year</th></tr></thead>
+        <thead><tr><th scope="col">Project</th><th scope="col" class="hide-s">Discipline</th><th scope="col" class="hide-s">Room</th><th scope="col">Year</th></tr></thead>
         <tbody>
           ${indexRows}
         </tbody>
@@ -466,72 +457,56 @@ function project(p) {
   const c = CATS[p.cat];
   const next = P[(p.i + 1) % P.length], prev = P[(p.i - 1 + P.length) % P.length];
   const long = p.title.length > 22;
-
-  let visual;
-  if (p.live) {
-    visual = `<div class="live" data-reveal>
-      <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${esc(p.live.replace('https://', ''))}</span></div>
-        <div class="view"><iframe src="${p.live}" title="${esc(p.title)} — live site" loading="lazy"></iframe></div></div>
-      <div class="phone-live"><div class="phone"><iframe src="${p.live}" title="${esc(p.title)} — live site (mobile)" loading="lazy"></iframe></div></div>
-      <div class="live-cta">
-        <a class="btn pinkbtn big" href="${p.live}" ${extAttr} data-magnetic>Try it out yourself ↗</a>
-        <span class="hand">← it’s the real thing. click around!</span>
-      </div>
-    </div>`;
-  } else {
-    visual = `<div class="big" data-reveal>${frameFor(p, base)}</div>`;
-  }
-
   const metaRows = [
-    ['Discipline', p.tag2 ? `${p.disc}<br>${p.tag2}` : p.disc],
+    ['Discipline', p.tag2 ? `${p.disc}, ${p.tag2}` : p.disc],
     ['Year', p.year],
     ['Room', `<a href="${base}work.html#${p.cat}">${c.name}</a>`],
     p.role ? ['Role', p.role] : null,
     p.tools ? ['Tools', p.tools] : null,
-    p.live ? ['Live', `<a href="${p.live}" ${extAttr}>Open site ↗</a>`] : null,
   ].filter(Boolean);
-
-  const cropSrc = p.img;
-  const crops = p.crops.map(([o, z0], k) => { const z = Math.max(1.25, +(z0 * 0.72).toFixed(2)); return `<figure class="crop" style="--o:${o};--z:${z};--d:${k * 100}ms" data-reveal>${img(cropSrc, '', base)}<figcaption class="mono">Detail ${String(k + 1).padStart(2, '0')} · ×${z}</figcaption></figure>`; }).join('');
-
-  const lead = p.desc || p.sum || p.title;
-  const bodyText = `<div class="p-body wrap">
-    <div><span class="mono kicker">About the project</span></div>
-    <div>
-      <p class="big-text" data-reveal>${esc(lead)}</p>
-      ${p.feat ? `<span class="mono kicker" style="margin-top:44px;display:flex">${p.featLabel}</span><ul class="feat">${p.feat.map(f => `<li data-reveal>${ico('spark')}${esc(f)}</li>`).join('')}</ul>` : ''}
-      ${p.live ? `<p class="more" data-reveal>Rather see than read? <a href="${p.live}" ${extAttr}>Open the live site ↗</a></p>` : ''}
-    </div>
-  </div>`;
+  const vis = p.live
+    ? `<div class="ph-live"><span class="live-sticker" aria-hidden="true">${ico('burst')}<span>it’s<br>live!</span></span><div class="phone">${img(p.mobile, p.alt, base, 'fetchpriority="high" loading="eager"')}</div></div>`
+    : frameFor(p, base);
+  const tick = [p.title, p.disc, String(p.year), c.name];
 
   const body = `
 <section class="p-hero" aria-labelledby="ptitle">
-  ${shape(p.cat === 'graphic' ? 'burst' : p.cat === 'product' ? 'ast' : 'spark', 'spin')}
-  <div class="wrap">
-    <span class="p-num" aria-hidden="true">${p.no}</span>
-    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${base}work.html">Work</a><span aria-hidden="true">/</span><a href="${base}work.html#${p.cat}">${c.name}</a></nav>
-    <h1 class="display p-title${long ? ' long' : ''}" id="ptitle" data-split>${p.title}</h1>
-    ${p.sum ? `<p class="lede" style="margin-top:28px" data-reveal>${p.sum}</p>` : ''}
-    <dl class="p-meta" data-reveal>${metaRows.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+  <div class="wrap p-hero-grid">
+    <div class="p-hero-txt">
+      <nav class="crumbs mono" aria-label="Breadcrumb"><a href="${base}work.html">Work</a><span aria-hidden="true">/</span><a href="${base}work.html#${p.cat}">${c.name}</a></nav>
+      <h1 class="display p-title${long ? ' long' : ''}" id="ptitle" data-split>${p.title}</h1>
+      ${p.sum ? `<p class="lede" data-reveal>${p.sum}</p>` : ''}
+      <dl class="p-meta" data-reveal>${metaRows.map(([k, v]) => `<div><dt class="mono">${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+      ${p.live ? `<a class="btn pinkbtn big" href="${p.live}" ${extAttr} data-magnetic style="margin-top:30px">Try it out yourself ↗</a>` : ''}
+    </div>
+    <div class="p-hero-vis p-${p.cat}" data-reveal="pop">
+      ${shape(c.icon, 'pv-shape spin')}
+      ${vis}
+    </div>
   </div>
 </section>
-<section class="p-visual wrap" aria-label="Project visual">
-  ${visual}
-</section>
-${bodyText}
-${p.live ? `<section class="wrap" aria-labelledby="closer">
-  <h2 class="display h-m" id="closer" style="margin:0 0 40px" data-split>Big screen, small screen.</h2>
-  <div class="screens">
-    <figure class="sb" data-reveal style="margin:0"><div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${esc(p.live.replace('https://', ''))}</span></div><div class="view">${img(p.img, p.alt, base)}</div></div><figcaption class="mono">Desktop</figcaption></figure>
-    <figure class="sp" data-reveal style="margin:0;--d:120ms"><div class="phone">${img(p.mobile, p.title + ' on a phone', base)}</div><figcaption class="mono">Mobile</figcaption><span class="note hand">open it on your phone too ✿</span></figure>
+${marquee('p-tick', tick)}
+${p.live ? `<section class="p-visual wrap" aria-label="Live site">
+  <div class="live" data-reveal>
+    <h2 class="display h-m" style="margin:0 0 30px">Go on, <em class="it accent">click around.</em></h2>
+    <div class="browser"><div class="bar"><i></i><i></i><i></i><span class="url">${esc(p.live.replace('https://', ''))}</span></div>
+      <div class="view"><iframe src="${p.live}" title="${esc(p.title)} — live site" loading="lazy"></iframe></div></div>
+    <div class="live-cta">
+      <a class="btn pinkbtn big" href="${p.live}" ${extAttr} data-magnetic>Try it out yourself ↗</a>
+      <span class="hand">← it’s the real thing, not a picture</span>
+    </div>
   </div>
-</section>` : `<section class="wrap" aria-labelledby="closer">
-  <h2 class="display h-m" id="closer" style="margin:0 0 40px" data-split>A closer look.</h2>
-  <div class="crops">${crops}<p class="note hand">zoomed in, because the details are the fun part ✿</p></div>
-</section>`}
+</section>` : ''}
+${p.desc || p.feat ? `<div class="p-body wrap">
+    <div><span class="mono kicker">About the project</span></div>
+    <div>
+      ${p.desc ? `<p class="big-text" data-reveal>${esc(p.desc)}</p>` : ''}
+      ${p.feat ? `<span class="mono kicker" style="margin-top:${p.desc ? 44 : 0}px;display:flex">${p.featLabel}</span><ul class="feat">${p.feat.map(f => `<li data-reveal>${ico('spark')}${esc(f)}</li>`).join('')}</ul>` : ''}
+    </div>
+  </div>` : ''}
 <div class="wrap">
   <a class="next-proj" href="${projUrl(next, base)}" data-cursor="Next">
-    <span class="mono">Next project — ${next.no}</span><br>
+    <span class="mono">Next project</span><br>
     <span class="t">${next.title} →</span>
     <span class="thumb">${img(next.img, '', base)}</span>
   </a>
@@ -570,34 +545,42 @@ function about() {
   const rot = k => ((k * 37) % 7 - 3) * 0.9;
 
   const body = `
-<section class="page-head" aria-labelledby="about-title">
-  <div class="wrap about-hero">
-    <div>
-      <h1 class="display h-xl it" id="about-title"><span data-split>About</span> <span class="me" data-split="200">Me</span></h1>
-      <div class="intro-txt" data-reveal>
-        <p>HII!! I’m Xu Zi Xuan, a Media, Arts &amp; Design student at Singapore Polytechnic, specialising in Experience &amp; Product Design!</p>
-        <p>I’m drawn to unconventional ideas, unexpected perspectives and exploring possibilities beyond the obvious~</p>
+<section class="about-top" aria-labelledby="about-title">
+  <div class="wrap about-hero2">
+    <div class="ah-left">
+      ${shape('spark', 'ah-spark bob')}
+      <h1 class="display it ah-about" id="about-title" aria-label="About me"><span data-split>About</span></h1>
+      <div class="ah-row">
+        <div class="ah-intro" data-reveal>
+          <p>HII!! I’m Xu Zi Xuan, a Media, Arts &amp; Design student at Singapore Polytechnic, specialising in Experience &amp; Product Design!</p>
+          <p>I’m drawn to unconventional ideas, unexpected perspectives and exploring possibilities beyond the obvious~</p>
+        </div>
+        <span class="display it ah-me" aria-hidden="true" data-split="200">Me</span>
       </div>
     </div>
-    <div class="pwrap">
-      ${shape('scallop', 'scallop spin')}
-      ${shape('spark', 'spark bob')}
-      <figure class="polaroid" data-reveal="pop"><span class="tape tc"></span><img src="assets/img/portrait.webp" alt="Portrait of Xu Zi Xuan"><figcaption>Zixuan, probably thinking about design</figcaption></figure>
+    <div class="ah-right">
+      <span class="ah-badge spin" aria-hidden="true"><svg viewBox="0 0 100 100"><g fill="#fff">${scallop()}</g><g fill="var(--blush)">${Array.from({ length: 14 }, (_, k) => { const a = (2 * Math.PI * k) / 14; return `<circle cx="${(50 + 30 * Math.cos(a)).toFixed(2)}" cy="${(50 + 30 * Math.sin(a)).toFixed(2)}" r="3"/>`; }).join('')}</g></svg></span>
+      <figure class="polaroid" data-reveal="pop"><span class="tape tc"></span><img src="assets/img/portrait.webp" alt="Portrait of Xu Zi Xuan" fetchpriority="high"></figure>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:clamp(40px,6vw,90px)" aria-labelledby="statement">
-  <div class="wrap statement">
-    <div>
-      <span class="mono kicker">About me</span>
-      <h2 class="display h-m" id="statement" data-split>Curious by nature, <em class="it">unconventional</em> by instinct, intentional by design</h2>
-      <p class="lede" style="margin-top:28px" data-reveal>I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
+<section class="tabs-sec" aria-label="About me and education">
+  <div class="tabbar"><div class="wrap" role="tablist" aria-label="About">
+    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
+    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About me</button>
+  </div></div>
+  <div class="wrap tabpanels">
+    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement">
+      <h2 class="display h-m">Curious by nature, unconventional by instinct, intentional by design</h2>
+      <p class="lede">I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
     </div>
-    <div class="edu" data-reveal>
-      <span class="mono kicker">Education — where I’ve studied</span>
-      <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
-      <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="statement" hidden>
+      <h2 class="display h-m">Where I’ve studied.</h2>
+      <div class="edu">
+        <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
+        <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -617,7 +600,7 @@ function about() {
 <section class="sec" aria-labelledby="keep">
   <div class="wrap">
     <h2 class="display h-l" id="keep" data-split>Things I keep <em class="it pink">coming back to.</em></h2>
-    <span class="pills-note hand pink" style="font-size:1.6rem;margin-top:16px">(go on, drag them around)</span>
+    <span class="pills-note hand pink" style="font-size:1.6rem;margin-top:16px">drag me!</span>
     <div class="pills">${keep.map((k, i) => `<span class="pill" style="--r:${rot(i)}deg" data-cursor="Drag">${esc(k)}</span>`).join('')}</div>
   </div>
 </section>
@@ -667,15 +650,6 @@ function about() {
   </div>
 </section>
 
-<section class="sec" aria-labelledby="facts">
-  <div class="wrap">
-    <h2 class="display h-m" id="facts" style="margin-bottom:50px" data-split>Off the clock.</h2>
-    <div class="facts-strip">
-      ${FACTS.map((f, k) => `<div class="sticky ${['pinkpaper', 'goldpaper', ''][k]}" style="--r:${[-4, 3, -2][k]}deg" data-reveal="pop">${f}</div>`).join('')}
-      ${smiley('', 'style="position:relative;--s:110px;align-self:center"')}
-    </div>
-  </div>
-</section>
 `;
   return layout({ title: 'About — Xu Zi Xuan', desc: 'Xu Zi Xuan — Media, Arts & Design student at Singapore Polytechnic, specialising in Experience & Product Design.', page: 'about', body });
 }
@@ -691,20 +665,18 @@ function contact() {
     ['↓', 'CV (PDF)', 'Download my CV', SITE.cv],
   ];
   const body = `
-<section class="page-head" data-room="navy" style="background:var(--bg);color:var(--fg)" aria-labelledby="c-title">
-  ${shape('squig', 'squig bob', 'style="width:clamp(90px,9vw,140px);right:7%;bottom:7%;color:var(--sand)"')}
+<section class="c-hero" data-room="navy" aria-labelledby="c-title">
   <div class="wrap contact-hero">
     <div>
-      <h1 class="display h-l" id="c-title"><span data-split>Have something</span><br><span class="int" data-split="150">interesting</span><br><span data-split="300">in mind?</span></h1>
-      <p class="lede" style="margin-top:28px" data-reveal>I’m looking for design internships and always up for a good brief, a collab, or a weird idea. Tell me what you’re working on !!</p>
+      <h1 class="display c-title" id="c-title"><span data-split>Have something</span><span class="int" data-split="150">interesting</span><span data-split="300">in mind?</span></h1>
+      <p class="lede" data-reveal>I’m looking for design internships and always up for a good brief, a collab, or a weird idea. Tell me what you’re working on !!</p>
       <div class="btns" data-reveal>
-        <a class="btn pinkbtn" href="mailto:${SITE.email}" data-magnetic>Email me ${arr}</a>
-        <a class="btn ghost" href="${SITE.cv}" ${extAttr} data-magnetic>Download CV ↓</a>
-        <button class="btn ghost" type="button" data-copy="${SITE.email}">Copy email</button>
+        <a class="btn" href="mailto:${SITE.email}" data-magnetic>Email me ${arr}</a>
+        <a class="btn ghost" href="${SITE.cv}" ${extAttr} data-magnetic>Download CV ${arr}</a>
       </div>
       <span class="mono mail-mono">${SITE.email}</span>
     </div>
-    <div>
+    <div class="c-right">
       <div class="tearoff" data-reveal="pop">
         <span class="hint hand">click a tab — tear one off!</span>
         <div class="sheet">
@@ -722,27 +694,26 @@ function contact() {
         </div>
         <button class="regrow" type="button" hidden>grow them back ↺</button>
       </div>
-      <a class="badge-rot" href="mailto:${SITE.email}" aria-label="Let's talk — email me">
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ3" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ3">let’s talk ✱ let’s talk ✱ let’s talk ✱</textPath></text></svg>
-        <span class="core" aria-hidden="true">↘</span>
-      </a>
+      <div class="c-deco">
+        ${shape('squig', 'c-squig bob')}
+        <a class="talk-burst" href="mailto:${SITE.email}" aria-label="Let's talk — email me">${ico('burst24', 'ico tb-bg')}<span>Let’s talk<br>↘</span></a>
+      </div>
     </div>
   </div>
 </section>
 
-${marqueeX()}
-
-<section class="sec" aria-labelledby="pick">
+<section class="c-rest" data-room="blush" aria-labelledby="pick">
+  ${marquee('c-marq')}
   <div class="wrap">
-    <h2 class="display h-l" id="pick" style="margin-bottom:clamp(30px,5vw,60px)" data-split>Pick your <em class="it pink">channel.</em></h2>
+    <h2 class="display h-l" id="pick" data-split>Pick your channel.</h2>
     <ul class="channels">
       ${ch.map(([i, n, h, u]) => `<li data-reveal><a href="${u}" ${u.startsWith('mailto') ? '' : extAttr}><span class="ic" aria-hidden="true">${i}</span><span class="nm">${n}</span><span class="hd">${h}</span><span class="ar" aria-hidden="true">→</span></a></li>`).join('\n      ')}
     </ul>
-    <p class="avail" data-reveal><span class="dot" aria-hidden="true"></span><span>Currently open to design internships — <strong>March 2027 to September 2027.</strong></span></p>
+    <p class="avail" data-reveal>Currently open to design internships — March 2027 to September 2027.</p>
   </div>
 </section>
 `;
-  return layout({ title: 'Contact — Xu Zi Xuan', desc: 'Get in touch with Xu Zi Xuan — open to design internships from March 2027 to September 2027.', page: 'contact', body });
+  return layout({ title: 'Contact — Xu Zi Xuan', desc: 'Get in touch with Xu Zi Xuan — open to design internships from March 2027 to September 2027.', page: 'contact', room: 'blush', body });
 }
 
 /* ------------------------------------------------------------------- 404 */

@@ -17,7 +17,7 @@
 <script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
 <script src="assets/js/site.js" defer></script>
 </head>
-<body data-room="paper" data-page="contact">
+<body data-room="blush" data-page="contact">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-ast" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15" stroke-linecap="round"><line x1="50" y1="9" x2="50" y2="91"/><line x1="14.5" y1="29.5" x2="85.5" y2="70.5"/><line x1="14.5" y1="70.5" x2="85.5" y2="29.5"/></g></symbol>
 <symbol id="i-burst" viewBox="0 0 100 100"><polygon fill="currentColor" points="50.00,0.00 57.41,12.73 69.13,3.81 71.11,18.40 85.36,14.64 81.60,28.89 96.19,30.87 87.27,42.59 100.00,50.00 87.27,57.41 96.19,69.13 81.60,71.11 85.36,85.36 71.11,81.60 69.13,96.19 57.41,87.27 50.00,100.00 42.59,87.27 30.87,96.19 28.89,81.60 14.64,85.36 18.40,71.11 3.81,69.13 12.73,57.41 0.00,50.00 12.73,42.59 3.81,30.87 18.40,28.89 14.64,14.64 28.89,18.40 30.87,3.81 42.59,12.73"/></symbol>
@@ -31,10 +31,10 @@
 <header class="site-header">
   <a class="logo" href="index.html" aria-label="Zixuan — home"><svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg><span>zixuan</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="index.html">Home<span class="n">01</span></a>
-    <a href="work.html">Work<span class="n">02</span></a>
-    <a href="about.html">About<span class="n">03</span></a>
-    <a href="contact.html" aria-current="page">Contact<span class="n">04</span></a>
+    <a href="index.html">Home</a>
+    <a href="work.html">Work</a>
+    <a href="about.html">About</a>
+    <a href="contact.html" aria-current="page">Contact</a>
   </nav>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
@@ -50,20 +50,18 @@
 </div>
 <main id="main">
 
-<section class="page-head" data-room="navy" style="background:var(--bg);color:var(--fg)" aria-labelledby="c-title">
-  <span class="shape squig bob" aria-hidden="true" style="width:clamp(90px,9vw,140px);right:7%;bottom:7%;color:var(--sand)"><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-squig"/></svg></span>
+<section class="c-hero" data-room="navy" aria-labelledby="c-title">
   <div class="wrap contact-hero">
     <div>
-      <h1 class="display h-l" id="c-title"><span data-split>Have something</span><br><span class="int" data-split="150">interesting</span><br><span data-split="300">in mind?</span></h1>
-      <p class="lede" style="margin-top:28px" data-reveal>I’m looking for design internships and always up for a good brief, a collab, or a weird idea. Tell me what you’re working on !!</p>
+      <h1 class="display c-title" id="c-title"><span data-split>Have something</span><span class="int" data-split="150">interesting</span><span data-split="300">in mind?</span></h1>
+      <p class="lede" data-reveal>I’m looking for design internships and always up for a good brief, a collab, or a weird idea. Tell me what you’re working on !!</p>
       <div class="btns" data-reveal>
-        <a class="btn pinkbtn" href="mailto:xu.zixuan08@gmail.com" data-magnetic>Email me <span class="arr" aria-hidden="true">→</span></a>
-        <a class="btn ghost" href="https://drive.google.com/uc?export=download&id=1OZpTxIWMif-5Wa0Ro3wGKbOirOYOWFdS" target="_blank" rel="noopener" data-magnetic>Download CV ↓</a>
-        <button class="btn ghost" type="button" data-copy="xu.zixuan08@gmail.com">Copy email</button>
+        <a class="btn" href="mailto:xu.zixuan08@gmail.com" data-magnetic>Email me <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="https://drive.google.com/uc?export=download&id=1OZpTxIWMif-5Wa0Ro3wGKbOirOYOWFdS" target="_blank" rel="noopener" data-magnetic>Download CV <span class="arr" aria-hidden="true">→</span></a>
       </div>
       <span class="mono mail-mono">xu.zixuan08@gmail.com</span>
     </div>
-    <div>
+    <div class="c-right">
       <div class="tearoff" data-reveal="pop">
         <span class="hint hand">click a tab — tear one off!</span>
         <div class="sheet">
@@ -81,19 +79,18 @@
         </div>
         <button class="regrow" type="button" hidden>grow them back ↺</button>
       </div>
-      <a class="badge-rot" href="mailto:xu.zixuan08@gmail.com" aria-label="Let's talk — email me">
-        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ3" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text><textPath href="#circ3">let’s talk ✱ let’s talk ✱ let’s talk ✱</textPath></text></svg>
-        <span class="core" aria-hidden="true">↘</span>
-      </a>
+      <div class="c-deco">
+        <span class="shape c-squig bob" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-squig"/></svg></span>
+        <a class="talk-burst" href="mailto:xu.zixuan08@gmail.com" aria-label="Let's talk — email me"><svg class="ico tb-bg" aria-hidden="true" focusable="false"><use href="#i-burst24"/></svg><span>Let’s talk<br>↘</span></a>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="marquee-x" role="presentation"><div class="marquee m1" aria-hidden="true"><div class="track"><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span></div></div><div class="marquee m2 rev" aria-hidden="true"><div class="track"><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span></div></div></div>
-
-<section class="sec" aria-labelledby="pick">
+<section class="c-rest" data-room="blush" aria-labelledby="pick">
+  <div class="marquee c-marq" aria-hidden="true"><div class="track"><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Product design<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">UI/UX<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experience<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Branding<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">3D<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Experiments<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span></div></div>
   <div class="wrap">
-    <h2 class="display h-l" id="pick" style="margin-bottom:clamp(30px,5vw,60px)" data-split>Pick your <em class="it pink">channel.</em></h2>
+    <h2 class="display h-l" id="pick" data-split>Pick your channel.</h2>
     <ul class="channels">
       <li data-reveal><a href="mailto:xu.zixuan08@gmail.com" ><span class="ic" aria-hidden="true">@</span><span class="nm">Email</span><span class="hd">xu.zixuan08@gmail.com</span><span class="ar" aria-hidden="true">→</span></a></li>
       <li data-reveal><a href="https://www.linkedin.com/in/zixuandoesart/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">in</span><span class="nm">LinkedIn</span><span class="hd">linkedin.com/in/zixuandoesart</span><span class="ar" aria-hidden="true">→</span></a></li>
@@ -101,7 +98,7 @@
       <li data-reveal><a href="https://t.me/xuzixu4n" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">tg</span><span class="nm">Telegram</span><span class="hd">@xuzixu4n</span><span class="ar" aria-hidden="true">→</span></a></li>
       <li data-reveal><a href="https://drive.google.com/uc?export=download&id=1OZpTxIWMif-5Wa0Ro3wGKbOirOYOWFdS" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">↓</span><span class="nm">CV (PDF)</span><span class="hd">Download my CV</span><span class="ar" aria-hidden="true">→</span></a></li>
     </ul>
-    <p class="avail" data-reveal><span class="dot" aria-hidden="true"></span><span>Currently open to design internships — <strong>March 2027 to September 2027.</strong></span></p>
+    <p class="avail" data-reveal>Currently open to design internships — March 2027 to September 2027.</p>
   </div>
 </section>
 
@@ -123,7 +120,6 @@
     <div class="f-meta">
       <span>© 2026 Xu Zi Xuan</span>
       <span>Singapore · <span data-sgtime>--:--</span> SGT</span>
-      <span>Psst: try clicking every letter ↓</span>
       <button type="button" data-top>Back to top ↑</button>
     </div>
   </div>
