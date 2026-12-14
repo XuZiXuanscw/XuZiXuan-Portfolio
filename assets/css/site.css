@@ -1042,3 +1042,21 @@ body.view-index .index-view { display: block; }
 [role="tabpanel"][hidden] { display: none !important; }
 .c-hero .tearoff { z-index: 3; }
 @media (max-width: 860px) { .slip { width: 175px; left: calc(var(--x) * .6 + 36px); padding: 12px 14px 10px; } .slip .sl-h { font-size: 1.05rem; } .tearoff .slips { height: 170px; } }
+/* tall poster (Leonardo) */
+.collage .tile:nth-child(1) { grid-column: 1 / span 4; }
+.collage .tile:nth-child(2) { grid-column: 6 / span 6; margin-top: 12%; }
+.gd-grid .exhibit:nth-child(1) { grid-column: 1 / span 5; grid-row: 1 / span 2; }
+.gd-grid .exhibit:nth-child(1) img { aspect-ratio: 9 / 16; }
+.gd-grid .exhibit:nth-child(2) { grid-column: 7 / span 5; grid-row: 1; margin-top: 40px; }
+.gd-grid .exhibit:nth-child(3) { grid-column: 7 / span 5; grid-row: 2; }
+.gd-grid .exhibit:nth-child(4) { grid-column: 2 / span 8; grid-row: 3; margin-top: 0; }
+.scard.tall { width: calc(var(--w) * .55vw); }
+.p-hero-vis .poster.tall { max-width: min(420px, 100%); margin-inline: auto; }
+@media (max-width: 860px) {
+  .collage .tile:nth-child(1) { grid-column: 1 / -1; max-width: 420px; }
+  .collage .tile:nth-child(2) { margin-top: 0; }
+  .gd-grid .exhibit:nth-child(n) { grid-row: auto; }
+  .gd-grid .exhibit:nth-child(1) { grid-column: 2 / span 10; }
+  .scard.tall { width: calc(var(--w) * 1.5vw); }
+}
+.scard.tall img { aspect-ratio: 9 / 16; }

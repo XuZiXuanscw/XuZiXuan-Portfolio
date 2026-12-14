@@ -57,7 +57,7 @@ const P = [
     crops: [['16% 22%', 2.4], ['30% 64%', 1.8], ['78% 42%', 2.2]] },
   { slug: 'leonardo-da-vinci-500-years', cat: 'graphic', title: 'Leonardo da Vinci: 500 Years', disc: 'Graphic Design', year: 2025,
     sum: 'An event ticket for a Leonardo da Vinci anniversary screening.',
-    img: 'leonardo-da-vinci.webp', alt: 'Yellow and violet event ticket: “Leonardo da Vinci: 500 Years (1519–2019)”, Ball Room, Row 08, Seat 25, $18, Tue 29 Oct',
+    img: 'leonardo-da-vinci.webp', tall: true, alt: 'Yellow and violet poster-ticket: “Leonardo da Vinci: 500 Years (1519–2019)” over a duotone Virgin of the Rocks, Ball Room, Row 08, Seat 25, $18, Tue 29 Oct, with programme times and a QR code',
     crops: [['30% 8%', 2.4], ['50% 56%', 2.2], ['8% 46%', 3]] },
   { slug: 'app-icon-revamps', cat: 'graphic', title: 'App Icon Revamps', disc: 'Branding', year: 2026,
     sum: '',
@@ -206,7 +206,7 @@ const projUrl = (p, base) => `${base}work/${p.slug}.html`;
 function home() {
   const base = '';
   const feat = ['leonardo-da-vinci-500-years', 'hello-kitty-phone-stand', 'nudge-nudge', 'perfume-studio-shoot'].map(s => P.find(p => p.slug === s));
-  const ratios = ['3/2', '4/5', '16/10', '1/1'];
+  const ratios = ['9/16', '1/1', '16/10', '1/1'];
   const curious = [
     ['A', 'Product Design', 'hello-kitty-phone-stand'],
     ['B', 'UI/UX Design', 'nudge-nudge'],
@@ -265,7 +265,7 @@ ${marqueeX()}
       </a>`).join('\n      ')}
     </div>
   </div>
-  ${smiley('', 'style="--s:clamp(70px,7vw,100px);left:44%;top:52%"')}
+  ${smiley('', 'style="--s:clamp(70px,7vw,100px);left:36%;top:30%"')}
 </section>
 
 <section class="sec curious" data-room="pink" style="background:var(--bg);color:var(--fg)" aria-labelledby="curious">
@@ -338,7 +338,7 @@ function frameFor(p, base, opts = {}) {
     return `<div class="specimen"><div class="img">${img(p.img, p.alt, base)}</div><span class="dim h">${esc(p.disc)} · ${p.year}</span></div>`;
   }
   if (p.cat === 'graphic') {
-    return `<div class="poster"><span class="pin" aria-hidden="true"></span>${img(p.img, p.alt, base)}</div>`;
+    return `<div class="poster${p.tall ? ' tall' : ''}"><span class="pin" aria-hidden="true"></span>${img(p.img, p.alt, base)}</div>`;
   }
   return `<div class="film"><div class="img">${img(p.img, p.alt, base)}</div></div>`;
 }
@@ -394,7 +394,7 @@ function work() {
       </a>`).join('')}
     </div>`;
   const gdHtml = `<div class="gd-grid">${[gd.find(p => p.slug.startsWith('leonardo')), gd.find(p => p.slug.startsWith('zx')), gd.find(p => p.slug.startsWith('crab')), gd.find(p => p.slug.startsWith('app'))].map((p, k) => `
-      <a class="exhibit" href="${projUrl(p, base)}" data-cursor="View" data-reveal style="--d:${k * 90}ms">
+      <a class="exhibit${p.tall ? ' tall' : ''}" href="${projUrl(p, base)}" data-cursor="View" data-reveal style="--d:${k * 90}ms">
         <div class="media">${frameFor(p, base)}</div>
         ${exhibitCaption(p, base)}
       </a>`).join('')}
@@ -411,7 +411,7 @@ function work() {
   const body = `
 <section class="work-hero" aria-labelledby="work-title">
   <div class="scatter">
-    ${P.map((p, k) => { const [x, y, w, r, dp] = SCATTER[k]; return `<a class="scard" href="${projUrl(p, base)}" style="--x:${x}%;--y:${y}%;--w:${w};--r:${r}deg;--i:${k}" data-depth="${dp}" data-cursor="View" aria-label="${esc(p.title)}"><span class="scard-in">${img(p.img, '', base)}</span><span class="scard-t" aria-hidden="true">${p.title}</span></a>`; }).join('\n    ')}
+    ${P.map((p, k) => { const [x, y, w, r, dp] = SCATTER[k]; return `<a class="scard${p.tall ? ' tall' : ''}" href="${projUrl(p, base)}" style="--x:${x}%;--y:${y}%;--w:${w};--r:${r}deg;--i:${k}" data-depth="${dp}" data-cursor="View" aria-label="${esc(p.title)}"><span class="scard-in">${img(p.img, '', base)}</span><span class="scard-t" aria-hidden="true">${p.title}</span></a>`; }).join('\n    ')}
   </div>
   <div class="work-hero-c">
     <span class="hand pink wh-note" data-reveal>an exhibition in four rooms ✿</span>
