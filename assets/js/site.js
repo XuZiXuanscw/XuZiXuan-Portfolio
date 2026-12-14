@@ -14,6 +14,7 @@
       curtain.classList.add('reveal');
       setTimeout(() => curtain.classList.remove('reveal'), 1100);
     }
+    html.classList.remove('arriving');
     sessionStorage.removeItem('zx-nav');
     d.addEventListener('click', e => {
       const a = e.target.closest('a');
@@ -28,7 +29,7 @@
       curtain.classList.add('cover');
       setTimeout(() => { location.href = url.href; }, 620);
     });
-    addEventListener('pageshow', ev => { if (ev.persisted) curtain.classList.remove('cover', 'reveal'); });
+    addEventListener('pageshow', ev => { if (ev.persisted) { curtain.classList.remove('cover', 'reveal'); html.classList.remove('arriving'); sessionStorage.removeItem('zx-nav'); } });
   }
 
   /* ---------- header: hide on scroll down ---------- */
@@ -121,6 +122,73 @@
     };
     addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(run); ticking = true; } }, { passive: true });
     run();
+  }
+
+  /* ---------- sound effects (tiny synthesised blips, no files) ---------- */
+  let soundOn = localStorage.getItem('zx-sound') !== 'off';
+  let actx = null;
+  const tone = (f1, f2, dur, type = 'sine', vol = .08, delay = 0) => {
+    const t0 = actx.currentTime + delay;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f1, t0); o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + .01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(actx.destination); o.start(t0); o.stop(t0 + dur + .02);
+  };
+  const sfx = kind => {
+    if (!soundOn) return;
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      if (actx.state === 'suspended') actx.resume();
+      if (kind === 'click') { tone(660, 990, .09, 'triangle', .07); }
+      else if (kind === 'hover') { tone(1400, 1700, .05, 'sine', .018); }
+      else if (kind === 'pop') { tone(300, 900, .12, 'sine', .09); }
+      else if (kind === 'tear') {
+        const len = .28, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), ch = buf.getChannelData(0);
+        for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / ch.length, 2) * (Math.random() < .3 ? 1 : .3);
+        const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
+        f.type = 'highpass'; f.frequency.value = 1800; g.gain.value = .25;
+        src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
+      }
+      else if (kind === 'chime') { [880, 1109, 1319, 1760].forEach((f, i) => tone(f, f, .25, 'sine', .05, i * .07)); }
+    } catch (e) { /* audio not available */ }
+  };
+  const sb = $('.sound-btn');
+  const syncSound = () => { if (sb) { sb.setAttribute('aria-pressed', soundOn); sb.classList.toggle('off', !soundOn); } };
+  syncSound();
+  sb && sb.addEventListener('click', () => { soundOn = !soundOn; localStorage.setItem('zx-sound', soundOn ? 'on' : 'off'); syncSound(); if (soundOn) sfx('chime'); });
+  d.addEventListener('click', e => {
+    const t = e.target.closest('a, button, summary, [role="tab"], .pill, .sticky, .scard');
+    if (!t || t.classList.contains('sound-btn') || t.classList.contains('tab')) return;
+    sfx(t.matches('summary, [role="tab"]') ? 'pop' : 'click');
+  }, true);
+  if (fine) {
+    let lastHover = null;
+    d.addEventListener('mouseover', e => {
+      const t = e.target.closest('.btn, .nav a, .rp, .room-nav a, .channels a, .tabbar [role="tab"], .sticky, .scard, .tearoff .tab');
+      if (t && t !== lastHover) sfx('hover');
+      lastHover = t;
+    });
+  }
+
+  /* ---------- sparkly cursor trail ---------- */
+  if (fine && !reduce) {
+    const cols = ['#ff8cc0', '#f6c6d9', '#cfd2f7', '#e8559a', '#ffffff'];
+    let lx = 0, ly = 0, last = 0;
+    addEventListener('mousemove', e => {
+      const now = performance.now();
+      if (now - last < 28 || Math.hypot(e.clientX - lx, e.clientY - ly) < 10) return;
+      last = now; lx = e.clientX; ly = e.clientY;
+      const sp = d.createElement('i');
+      sp.className = 'sparkle' + (Math.random() < .35 ? ' dotty' : '');
+      const sz = 8 + Math.random() * 10;
+      sp.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${sz}px;height:${sz}px;color:${cols[(Math.random() * cols.length) | 0]}`;
+      body.appendChild(sp);
+      sp.animate([
+        { transform: 'translate(-50%,-50%) scale(0) rotate(0deg)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.random() * 30 - 15}px), calc(-50% + ${10 + Math.random() * 24}px)) scale(1) rotate(${Math.random() * 180}deg)`, opacity: 1, offset: .3 },
+        { transform: `translate(calc(-50% + ${Math.random() * 40 - 20}px), calc(-50% + ${30 + Math.random() * 30}px)) scale(0) rotate(${180 + Math.random() * 180}deg)`, opacity: 0 }
+      ], { duration: 700 + Math.random() * 300, easing: 'ease-out' }).onfinish = () => sp.remove();
+    }, { passive: true });
   }
 
   /* ---------- custom cursor ---------- */
@@ -246,16 +314,33 @@
   });
 
   /* ---------- tear-off tabs ---------- */
+  const slips = $('.tearoff .slips');
   $$('.tearoff .tab').forEach(tab => tab.addEventListener('click', () => {
+    if (tab.classList.contains('gone')) return;
+    const href = tab.dataset.href, name = $('span', tab).textContent, handle = tab.dataset.handle;
+    const slip = d.createElement('a');
+    slip.className = 'slip';
+    slip.href = href;
+    if (!href.startsWith('mailto')) { slip.target = '_blank'; slip.rel = 'noopener'; }
+    slip.innerHTML = `<span class="sl-n">${name}</span><span class="sl-h">${handle}</span><span class="sl-go">open ↗</span>`;
+    const n = slips.children.length;
+    slip.style.setProperty('--r', (n % 2 ? 4 : -5) + (Math.random() * 4 - 2) + 'deg');
+    slip.style.setProperty('--x', ((n % 2) * 150 - 40 + Math.floor(n / 2) * 30) + 'px');
+    slip.style.setProperty('--y', (Math.floor(n / 2) * 70 + (n % 2) * 18) + 'px');
+    slips.appendChild(slip);
+    tab.classList.add('gone');
+    sfx('tear');
     if (reduce) return;
-    tab.style.setProperty('--tx', (Math.random() * 120 - 60) + 'px');
-    tab.style.setProperty('--tr', (Math.random() * 90 - 45) + 'deg');
-    tab.classList.add('torn');
-    const regrow = $('.tearoff .regrow');
-    if (regrow) regrow.hidden = false;
+    // fly from the tab's spot to the landing spot
+    const a = tab.getBoundingClientRect(), b = slip.getBoundingClientRect();
+    const dx = a.left + a.width / 2 - (b.left + b.width / 2), dy = a.top + a.height / 2 - (b.top + b.height / 2);
+    slip.animate([
+      { transform: `translate(${dx}px, ${dy}px) rotate(90deg) scale(.6)`, offset: 0 },
+      { transform: `translate(${dx * .6}px, ${dy * .4}px) rotate(${50 + Math.random() * 20}deg) scale(.85)`, offset: .35 },
+      { transform: `translate(0, -14px) rotate(calc(var(--r) * -2))`, offset: .8 },
+      { transform: 'translate(0, 0) rotate(var(--r))', offset: 1 }
+    ], { duration: 900, easing: 'cubic-bezier(.3,.7,.3,1)' });
   }));
-  const regrow = $('.tearoff .regrow');
-  regrow && regrow.addEventListener('click', () => { $$('.tearoff .tab').forEach(t => t.classList.remove('torn')); regrow.hidden = true; });
 
   /* ---------- copy email ---------- */
   const toast = $('.toast');

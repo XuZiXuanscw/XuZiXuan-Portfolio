@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Caveat:wght@600&family=DM+Serif+Display:ital@0;1&family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/css/site.css">
-<script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('zx-nav')==='1'){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},2500)}}catch(e){}</script>
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body data-room="ink" data-page="work">
@@ -36,6 +36,7 @@
     <a href="../about.html">About</a>
     <a href="../contact.html">Contact</a>
   </nav>
+  <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound effects"><span class="bars-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
@@ -66,6 +67,7 @@
   </div>
 </section>
 <div class="marquee p-tick" aria-hidden="true"><div class="track"><span class="item">Perfume Studio Shoot<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2026<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Perfume Studio Shoot<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2026<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Perfume Studio Shoot<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2026<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Perfume Studio Shoot<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">2026<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span><span class="item">Photography<svg class="ast" aria-hidden="true" focusable="false"><use href="#i-ast"/></svg></span></div></div>
+
 
 
 <div class="wrap">

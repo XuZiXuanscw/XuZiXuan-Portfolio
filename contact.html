@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Caveat:wght@600&family=DM+Serif+Display:ital@0;1&family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('zx-nav')==='1'){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},2500)}}catch(e){}</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body data-room="blush" data-page="contact">
@@ -36,6 +36,7 @@
     <a href="about.html">About</a>
     <a href="contact.html" aria-current="page">Contact</a>
   </nav>
+  <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound effects"><span class="bars-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
@@ -71,13 +72,13 @@
             <a href="mailto:xu.zixuan08@gmail.com?subject=A%20project%20idea">Start a project ↗</a>
           </div>
           <div class="tabs">
-            <a class="tab" href="https://t.me/xuzixu4n" target="_blank" rel="noopener"><span>Telegram</span></a>
-            <a class="tab" href="https://www.instagram.com/xu.zixu4n/" target="_blank" rel="noopener"><span>Instagram</span></a>
-            <a class="tab" href="mailto:xu.zixuan08@gmail.com"><span>Email</span></a>
-            <a class="tab" href="https://www.linkedin.com/in/zixuandoesart/" target="_blank" rel="noopener"><span>LinkedIn</span></a>
+            <button class="tab" type="button" data-href="https://t.me/xuzixu4n" data-handle="@xuzixu4n"><span>Telegram</span></button>
+            <button class="tab" type="button" data-href="https://www.instagram.com/xu.zixu4n/" data-handle="@xu.zixu4n"><span>Instagram</span></button>
+            <button class="tab" type="button" data-href="mailto:xu.zixuan08@gmail.com" data-handle="xu.zixuan08@gmail.com"><span>Email</span></button>
+            <button class="tab" type="button" data-href="https://www.linkedin.com/in/zixuandoesart/" data-handle="zixuandoesart"><span>LinkedIn</span></button>
           </div>
         </div>
-        <button class="regrow" type="button" hidden>grow them back ↺</button>
+        <div class="slips" aria-live="polite"></div>
       </div>
       <div class="c-deco">
         <span class="shape c-squig bob" aria-hidden="true" ><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-squig"/></svg></span>

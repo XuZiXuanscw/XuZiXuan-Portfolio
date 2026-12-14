@@ -132,7 +132,7 @@ ${headExtra}<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Caveat:wght@600&family=DM+Serif+Display:ital@0;1&family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${base}assets/css/site.css">
-<script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('zx-nav')==='1'){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},2500)}}catch(e){}</script>
 <script src="${base}assets/js/site.js" defer></script>
 </head>
 <body data-room="${room}" data-page="${page}">
@@ -143,6 +143,7 @@ ${SPRITE}
   <nav class="nav" aria-label="Main">
     ${navItems.map(([h, l, k], i) => `<a href="${base}${h}"${cur(k)}>${l}</a>`).join('\n    ')}
   </nav>
+  <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound effects"><span class="bars-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
@@ -497,6 +498,9 @@ ${p.live ? `<section class="p-visual wrap" aria-label="Live site">
     </div>
   </div>
 </section>` : ''}
+${p.gallery && p.gallery.length ? `<section class="p-gallery wrap" aria-label="More from the shoot">
+  ${p.gallery.map(([f, a], k) => `<figure class="pg pg-${k % 5}" data-reveal="pop"><img src="${base}assets/img/${f}" alt="${esc(a)}" loading="lazy"></figure>`).join('\n  ')}
+</section>` : ''}
 ${p.desc || p.feat ? `<div class="p-body wrap">
     <div><span class="mono kicker">About the project</span></div>
     <div>
@@ -567,19 +571,19 @@ function about() {
 
 <section class="tabs-sec" aria-label="About me and education">
   <div class="tabbar"><div class="wrap" role="tablist" aria-label="About">
-    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
-    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About me</button>
+    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="true">Education</button>
+    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">About me</button>
   </div></div>
   <div class="wrap tabpanels">
-    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement">
+    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement" hidden>
       <h2 class="display h-m">Curious by nature, unconventional by instinct, intentional by design</h2>
       <p class="lede">I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
     </div>
-    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="statement" hidden>
-      <h2 class="display h-m">Where I’ve studied.</h2>
-      <div class="edu">
-        <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
-        <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="edu-panel">
+      <h2 class="display edu-h">Where I’ve studied.</h2>
+      <div class="edu-t">
+        <div class="er on"><span class="mono">Apr 2025 — May 2028</span><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div>
+        <div class="er"><span class="mono">2020 — 2024</span><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div>
       </div>
     </div>
   </div>
@@ -622,7 +626,7 @@ function about() {
   <div class="wrap">
     <h2 class="display h-l" id="exp" style="margin-bottom:clamp(30px,5vw,60px)" data-split>Experience &amp; <em class="it pink">involvement.</em></h2>
     <div class="acc">
-      <details open><summary><span class="lab">Work<span class="cnt">(${work.length})</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items">${rows(work)}</div></details>
+      <details><summary><span class="lab">Work<span class="cnt">(${work.length})</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items">${rows(work)}</div></details>
       <details><summary><span class="lab">Co-curriculars<span class="cnt">(${cca.length})</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items">${rows(cca)}</div></details>
       <details><summary><span class="lab">Awards<span class="cnt">(${awards.length})</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items">${rows(awards)}</div></details>
     </div>
@@ -686,13 +690,13 @@ function contact() {
             <a href="mailto:${SITE.email}?subject=${encodeURIComponent('A project idea')}">Start a project ↗</a>
           </div>
           <div class="tabs">
-            <a class="tab" href="${SITE.telegram}" ${extAttr}><span>Telegram</span></a>
-            <a class="tab" href="${SITE.instagram}" ${extAttr}><span>Instagram</span></a>
-            <a class="tab" href="mailto:${SITE.email}"><span>Email</span></a>
-            <a class="tab" href="${SITE.linkedin}" ${extAttr}><span>LinkedIn</span></a>
+            <button class="tab" type="button" data-href="${SITE.telegram}" data-handle="@xuzixu4n"><span>Telegram</span></button>
+            <button class="tab" type="button" data-href="${SITE.instagram}" data-handle="@xu.zixu4n"><span>Instagram</span></button>
+            <button class="tab" type="button" data-href="mailto:${SITE.email}" data-handle="${SITE.email}"><span>Email</span></button>
+            <button class="tab" type="button" data-href="${SITE.linkedin}" data-handle="zixuandoesart"><span>LinkedIn</span></button>
           </div>
         </div>
-        <button class="regrow" type="button" hidden>grow them back ↺</button>
+        <div class="slips" aria-live="polite"></div>
       </div>
       <div class="c-deco">
         ${shape('squig', 'c-squig bob')}

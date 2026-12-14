@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500&family=Caveat:wght@600&family=DM+Serif+Display:ital@0;1&family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/site.css">
-<script>try{if(sessionStorage.getItem('zx-nav')==='1')document.documentElement.classList.add('arriving')}catch(e){}</script>
+<script>try{if(sessionStorage.getItem('zx-nav')==='1'){document.documentElement.classList.add('arriving');setTimeout(function(){document.documentElement.classList.remove('arriving')},2500)}}catch(e){}</script>
 <script src="assets/js/site.js" defer></script>
 </head>
 <body data-room="paper" data-page="about">
@@ -36,6 +36,7 @@
     <a href="about.html" aria-current="page">About</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <button class="sound-btn" type="button" aria-pressed="true" aria-label="Sound effects"><span class="bars-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="lbl">Sound</span></button>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span class="bars" aria-hidden="true"></span>Menu</button>
 </header>
 <div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
@@ -72,19 +73,19 @@
 
 <section class="tabs-sec" aria-label="About me and education">
   <div class="tabbar"><div class="wrap" role="tablist" aria-label="About">
-    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="false" tabindex="-1">Education</button>
-    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About me</button>
+    <button role="tab" id="t-edu" aria-controls="p-edu" aria-selected="true">Education</button>
+    <button role="tab" id="t-about" aria-controls="p-about" aria-selected="false" tabindex="-1">About me</button>
   </div></div>
   <div class="wrap tabpanels">
-    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement">
+    <div role="tabpanel" id="p-about" aria-labelledby="t-about" class="statement" hidden>
       <h2 class="display h-m">Curious by nature, unconventional by instinct, intentional by design</h2>
       <p class="lede">I’m interested in the intersection of creativity, technology and human experience. I enjoy exploring unconventional approaches to problem-solving, translating ideas into digital experiences that feel intuitive, engaging and purposeful.</p>
     </div>
-    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="statement" hidden>
-      <h2 class="display h-m">Where I’ve studied.</h2>
-      <div class="edu">
-        <div class="row"><span class="mono">Apr 2025 — May 2028</span><div><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div></div>
-        <div class="row"><span class="mono">2020 — 2024</span><div><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div></div>
+    <div role="tabpanel" id="p-edu" aria-labelledby="t-edu" class="edu-panel">
+      <h2 class="display edu-h">Where I’ve studied.</h2>
+      <div class="edu-t">
+        <div class="er on"><span class="mono">Apr 2025 — May 2028</span><h3>Singapore Polytechnic</h3><p>Diploma in Experience &amp; Product Design · Media, Arts &amp; Design. Activities: MADA (HR subcommittee), Strictly Dance Zone, SPDJs, Dragon Boat.</p></div>
+        <div class="er"><span class="mono">2020 — 2024</span><h3>Mayflower Secondary School</h3><p>Class chairperson (2021, 2024) · Best in Art (2024) · Edusave EAGLES Award (2020).</p></div>
       </div>
     </div>
   </div>
@@ -127,7 +128,7 @@
   <div class="wrap">
     <h2 class="display h-l" id="exp" style="margin-bottom:clamp(30px,5vw,60px)" data-split>Experience &amp; <em class="it pink">involvement.</em></h2>
     <div class="acc">
-      <details open><summary><span class="lab">Work<span class="cnt">(2)</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items"><div class="it-row"><span class="mono">Sep 2024 — Apr 2025</span><div><h4>Assistant art teacher</h4><p class="org">Art Reminent · Part-time</p><p>Supported art classes for young students in drawing, painting and crafts — building their technique and confidence.</p></div></div><div class="it-row"><span class="mono">Dec 2024 — Mar 2025</span><div><h4>Tearista</h4><p class="org">CHICHA San Chen · Part-time</p><p>Prepared drinks and served customers as part of a fast-paced F&amp;B team.</p></div></div></div></details>
+      <details><summary><span class="lab">Work<span class="cnt">(2)</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items"><div class="it-row"><span class="mono">Sep 2024 — Apr 2025</span><div><h4>Assistant art teacher</h4><p class="org">Art Reminent · Part-time</p><p>Supported art classes for young students in drawing, painting and crafts — building their technique and confidence.</p></div></div><div class="it-row"><span class="mono">Dec 2024 — Mar 2025</span><div><h4>Tearista</h4><p class="org">CHICHA San Chen · Part-time</p><p>Prepared drinks and served customers as part of a fast-paced F&amp;B team.</p></div></div></div></details>
       <details><summary><span class="lab">Co-curriculars<span class="cnt">(6)</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items"><div class="it-row"><span class="mono">2025</span><div><h4>HR subcommittee</h4><p class="org">MADA · Media, Arts &amp; Design Associates</p><p>Manpower allocation, communications and event operations — including SP Open House.</p></div></div><div class="it-row"><span class="mono">2025 — 2026</span><div><h4>Breaking &amp; modern dance</h4><p class="org">Strictly Dance Zone (SDZ)</p><p>Performed two Breaking showcases and the mass dance finale at SP Open House.</p></div></div><div class="it-row"><span class="mono">2025 — 2026</span><div><h4>Track &amp; field</h4><p>Ran with the track team until a leg injury moved me over to dragon boat.</p></div></div><div class="it-row"><span class="mono">2025 — 2026</span><div><h4>DJ</h4><p class="org">SPDJs</p><p>I DJ — and sometimes teach the juniors how to.</p></div></div><div class="it-row"><span class="mono">2025 — Now</span><div><h4>Peer supporter</h4><p class="org">SP Peer Supporters</p><p>A friendly face and a listening ear for fellow students.</p></div></div><div class="it-row"><span class="mono">2026 — Now</span><div><h4>Dragon boat</h4><p>Joined in 2026 after switching over from track &amp; field.</p></div></div></div></details>
       <details><summary><span class="lab">Awards<span class="cnt">(5)</span></span><span class="pm" aria-hidden="true">+</span></summary><div class="items"><div class="it-row"><span class="mono">2024</span><div><h4>Best in Art</h4><p class="org">Mayflower Secondary School</p></div></div><div class="it-row"><span class="mono">2023</span><div><h4>Silver Award, Youth</h4><p class="org">Singapore International Original Comics Competition</p></div></div><div class="it-row"><span class="mono">2023</span><div><h4>Consolation Prize</h4><p class="org">15th SWS National Junior On-the-Spot Painting Competition</p></div></div><div class="it-row"><span class="mono">2022</span><div><h4>Consolation Award</h4><p class="org">14th SWS National Junior Watercolour Competition</p></div></div><div class="it-row"><span class="mono">2020</span><div><h4>EAGLES Award</h4><p class="org">Edusave Award for Achievement, Good Leadership &amp; Service (MOE)</p></div></div></div></details>
     </div>
